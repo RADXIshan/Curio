@@ -173,9 +173,6 @@ export const SyncModal: React.FC<SyncModalProps> = ({
                   @ishan_roy31
                 </span>
               </h2>
-              <p className="text-[11px] text-[#7a7a7a]">
-                Playwright crawl, auto SMS switch & macOS Messages OTP + Gemini 3.5 Flash Lite curation
-              </p>
             </div>
           </div>
 
