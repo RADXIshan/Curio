@@ -13,7 +13,7 @@ interface ChatBotDrawerProps {
 const STARTER_PROMPTS = [
   'What AI agent frameworks or repos did I save?',
   'Find roadmaps or tips for System Design interviews',
-  'What Python and Data Science projects are saved?',
+  'What Python and ML projects are saved?',
   'Show resources for internships and resume tips',
 ];
 

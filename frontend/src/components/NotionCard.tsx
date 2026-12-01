@@ -18,7 +18,7 @@ const getCategoryBadgeClass = (category?: string) => {
     case 'DSA & Problem Solving':
     case 'DSA & Coding Prep':
       return 'bg-purple-950/50 text-purple-300 border-purple-800/40';
-    case 'Python & Data Science':
+    case 'Python & ML':
       return 'bg-teal-950/50 text-teal-300 border-teal-800/40';
     case 'DevOps & Cloud':
       return 'bg-amber-950/50 text-amber-300 border-amber-800/40';

@@ -49,7 +49,7 @@ CATEGORIES_NAMES = [
     "AI & Agents",
     "System Design & Backend",
     "Web & Frontend",
-    "Python & Data Science",
+    "Python & ML",
     "DevOps & Cloud",
     "Dev Tools & Resources",
     "Career & Coding Prep",
@@ -1063,7 +1063,7 @@ Assign the single most accurate category from this curated list:
 - "AI & Agents": LLMs, AI agents, LangChain/LangGraph, RAG, prompt engineering, neural nets, AI models, OpenAI/Claude/Gemini, AI tools.
 - "System Design & Backend": System architecture, microservices, databases, SQL, NoSQL, Redis, Kafka, APIs, scalability, concurrency, Golang/Java/Node/C++.
 - "Web & Frontend": React, Next.js, JavaScript, TypeScript, CSS, HTML, UI/UX, animations, web performance, Tailwind.
-- "Python & Data Science": Python libraries, pandas, numpy, machine learning, data engineering, Jupyter, data science workflows.
+- "Python & ML": Python libraries, machine learning, deep learning, computer vision, PyTorch, scikit-learn, pandas, numpy, Jupyter, ML pipelines.
 - "DevOps & Cloud": Docker, Kubernetes, AWS/GCP, Linux, CI/CD, Git, GitHub Actions, cloud architecture, networking.
 - "Dev Tools & Resources": Open-source repos, developer websites, APIs, cheat sheets, CLI tools, productivity dev tools.
 - "Career & Coding Prep": Coding interview prep, LeetCode, DSA, resume tips, CS internships, career advice, tech jobs.

@@ -41,7 +41,7 @@ export const ReelCard: React.FC<ReelCardProps> = ({
         return 'bg-violet-500/10 text-violet-400 border-violet-500/20';
       case 'System Design & Backend':
         return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
-      case 'Python & Data Science':
+      case 'Python & ML':
         return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
       case 'DevOps & Cloud':
         return 'bg-amber-500/10 text-amber-400 border-amber-500/20';

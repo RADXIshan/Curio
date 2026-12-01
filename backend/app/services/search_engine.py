@@ -159,7 +159,7 @@ CONCEPT_GRAPH: Dict[str, Dict[str, Any]] = {
             "pandas", "numpy", "datascience", "data science", "jupyter", "matplotlib",
             "seaborn", "scikit", "scikit-learn", "data analysis", "bioinformatics"
         ],
-        "category": "Python & Data Science",
+        "category": "Python & ML",
     },
 }
 

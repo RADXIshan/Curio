@@ -65,7 +65,7 @@ GENERATED_CAPTIONS = {
     "DT0rYongRWQ": {
         "title": "Essential Python Tricks & Idiomatic Patterns for Data Science",
         "caption": "Writing idiomatic Python is essential for building scalable data pipelines and performant backend services. This guide covers core Python patterns that every developer should master—from leveraging generator expressions and list comprehensions to reduce memory overhead, to utilizing the itertools and collections standard library modules for optimized data transformations.\n\nWhen handling complex data structures, adopting modern Python features like structural pattern matching (match/case), dataclasses for clean type schemas, and context managers (with statements) for automatic resource cleanup makes your codebase significantly more robust and self-documenting. For data science workloads, pairing pure Python algorithms with vectorized NumPy operations provides orders of magnitude speedups.\n\nKey takeaways include avoiding common anti-patterns like modifying a list while iterating over it, replacing deep nested dictionaries with defaultdict or typed NamedTuple, and always profiling hot execution paths using cProfile and timeit before attempting premature optimization.",
-        "category": "Python & Data Science",
+        "category": "Python & ML",
         "hashtags": ["python", "datascience", "pythonprogramming", "cleancode", "algorithms"],
         "caption_generated": True
     },

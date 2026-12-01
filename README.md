@@ -16,6 +16,7 @@
   <b>Turn your chaotic Instagram "Saved" tab into a structured, Notion-style second brain with automated synchronization, hybrid vector search, and grounded conversational AI.</b>
 </p>
 
+[Preview](#-interface-preview) •
 [Key Features](#-key-features) •
 [Architecture](#-architecture--system-design) •
 [Quickstart](#-quickstart--installation) •
@@ -38,6 +39,24 @@ However, Instagram's native "Saved" tab is a black hole:
 * ❌ **No AI interaction** — you cannot query your saved collection conversationally.
 
 **Curio** solves this. It ingests your saved Instagram posts and reels (via automated headless Playwright synchronization or native HTML export), extracts the raw media and metadata, enriches each item with **Google Gemini**, precomputes vector embeddings, and renders them in a Notion-inspired workspace equipped with a **grounded RAG AI chatbot**.
+
+---
+
+## 📸 Interface Preview
+
+### 🗂️ Notion-Style Knowledge Base Dashboard
+Browse your entire saved vault with topic collections, top-tag filtering, format tabs (`Reels` vs. `Posts`), date sorting, instant global search (`/`), and one-click AI summaries or RAG chat.
+
+<p align="center">
+  <img src="frontend/public/dashboard.png" alt="Curio Workspace Dashboard" width="100%" />
+</p>
+
+### 🔄 Live Instagram Syncer & macOS Auto-OTP
+Incremental Playwright sync with live execution logs, automatic **macOS Messages Auto-OTP** (switches WhatsApp 2FA to SMS if needed and auto-fills your code), and real-time **Gemini 3.5 Flash Lite** batch categorization.
+
+<p align="center">
+  <img src="frontend/public/syncer.png" alt="Curio Instagram Syncer Modal" width="680" />
+</p>
 
 ---
 
@@ -73,10 +92,10 @@ However, Instagram's native "Saved" tab is a black hole:
 * **Automated Title Generation**: Cleans up clickbait captions (*"Comment 'CODE' to get the link!"*) into informative, content-focused titles.
 
 ### 5. 🔄 Automated Instagram Playwright Synchronization
-* **Headless / Browser Automation**: Crawls `instagram.com/<user>/saved/` to detect new posts.
-* **Stateful Sessions**: Preserves authentication state in `instagram_session.json` to prevent recurring logins.
-* **Interactive 2FA / OTP Support**: Directly prompts for 2-Factor Authentication / OTP in the frontend modal with live streaming terminal logs.
-* **Incremental Synchronization**: Only ingests posts saved after the most recent timestamp in your database.
+* **Headless / Browser Automation**: Crawls `instagram.com/<user>/saved/` to detect newly saved posts and reels.
+* **Stateful Sessions**: Preserves authentication state in `instagram_session.json` to avoid recurring logins.
+* **macOS Messages Auto-OTP & Web 2FA**: Automatically switches WhatsApp 2FA to SMS if needed, opens Messages, and auto-fills your OTP on macOS—with an interactive OTP input fallback in the Sync Modal.
+* **Live Execution Logs & Batch Curation**: Streams real-time activity logs as newly ingested items are incrementally fetched and batch-categorized with **Gemini 3.5 Flash Lite**.
 
 ---
 
@@ -100,7 +119,7 @@ However, Instagram's native "Saved" tab is a black hole:
                              ▼                        ▼
               ┌─────────────────────┐      ┌─────────────────────┐
               │ reel_embeddings.npz │      │     reels.json      │
-              │ (gemini-embedding)  │      │ (490+ Curated Items)│
+              │ (gemini-embedding)  │      │ (640+ Curated Items)│
               └──────────┬──────────┘      └──────────┬──────────┘
                          │                            │
                          └──────────────┬─────────────┘
@@ -126,21 +145,21 @@ However, Instagram's native "Saved" tab is a black hole:
 
 ## 🗂️ Taxonomy & Knowledge Domains
 
-Curio automatically categorizes saved items into 11+ structured engineering and career domains:
+Curio automatically categorizes saved items across structured engineering, career, and learning domains:
 
 | Category | Description | Sample Topics Covered |
 | :--- | :--- | :--- |
 | **AI & Agents** | LLMs, Agentic frameworks, prompting, fine-tuning | LangGraph, CrewAI, Transformers, RAG, Ollama, Claude, Gemini |
 | **System Design & Backend** | Distributed systems, databases, architecture | Microservices, Redis Caching, Kafka, Postgres, Sharding, gRPC |
 | **DSA & Problem Solving** | Algorithms, data structures, interview prep | LeetCode, Dynamic Programming, Graphs, Binary Trees, NeetCode |
-| **Dev Tools & Repos** | Open-source utilities, productivity CLIs, cheatsheets | GitHub Repos, VS Code extensions, Terminal utilities, APIs |
+| **Dev Tools & Repos / Resources** | Open-source utilities, productivity CLIs, cheatsheets | GitHub Repos, VS Code extensions, Terminal utilities, APIs |
 | **DevOps & Cloud** | Infrastructure, containers, orchestration, CI/CD | Docker, Kubernetes, Terraform, AWS, Linux, GitHub Actions |
-| **Career & Internships** | Job search, resume advice, salary negotiation | Tech interviews, FAANG hiring tips, student portfolios |
+| **Career, Internships & Coding Prep** | Job search, resume advice, interview prep | Tech interviews, FAANG hiring tips, student portfolios |
 | **Web & Frontend** | Modern UI engineering, frameworks, animations | React 19, TypeScript, Tailwind CSS, Next.js, WebGL/Three.js |
-| **Python & Data Science** | Data analysis, machine learning pipelines | NumPy, Pandas, Scikit-learn, PyTorch, Jupyter Notebooks |
+| **Python & Data Science** | Python, machine learning, computer vision pipelines | NumPy, Pandas, Scikit-learn, PyTorch, OpenCV, Jupyter |
 | **Productivity & Learning** | Deep work, cognitive retention, learning habits | Active recall, Pomodoro, ergonomic workstations, habits |
 | **Hackathons & Projects** | Real-world projects, pitch decks, demos | Smart India Hackathon (SIH), capstone project ideas, MVPs |
-| **Health & Lifestyle** | Posture, desk ergonomics, fitness | Ergonomics, eye care, developer workspace optimization |
+| **Health, Lifestyle & Interests** | Posture, desk ergonomics, fitness, general interests | Ergonomics, eye care, developer workspace optimization |
 
 ---
 
@@ -152,7 +171,7 @@ Curio/
 │   ├── app/
 │   │   ├── app.py                 # FastAPI application instance & lifespan handlers
 │   │   ├── data/
-│   │   │   ├── reels.json         # Primary knowledge base dataset (490+ posts)
+│   │   │   ├── reels.json         # Primary knowledge base dataset (640+ posts)
 │   │   │   ├── reel_embeddings.npz# Pre-computed NumPy vector embeddings
 │   │   │   └── instagram_session.json # Persisted Playwright session state
 │   │   ├── models/
@@ -391,16 +410,15 @@ Curio includes an automated browser pipeline to sync newly saved reels directly 
 1. **Session Check**: Checks `backend/app/data/instagram_session.json` for active session cookies.
 2. **Headless Login**: If the session has expired, it initializes Chromium and logs into Instagram using credentials from `.env`.
 3. **2FA / OTP Challenge**: If two-factor authentication is required:
-   * The backend sets `awaiting_otp: true`.
-   * The frontend **Sync Modal** displays a 2FA prompt.
-   * Enter the SMS / Authenticator app OTP code and click **Submit**.
+   * **macOS Auto-OTP**: Automatically switches WhatsApp 2FA to SMS (if needed), opens macOS Messages, reads the incoming verification code, and auto-fills it.
+   * **Manual Fallback**: The backend sets `awaiting_otp: true` and the frontend **Sync Modal** prompts you to enter the SMS / Authenticator app OTP code.
    * Playwright continues the session and saves the newly issued cookies to disk.
 4. **Incremental Crawling**:
    * Opens `instagram.com/<username>/saved/all-posts/`.
    * Iterates through saved posts and compares post IDs against `reels.json`.
    * Stops scrolling once it reaches previously imported posts.
-5. **Curation & Ingestion**:
-   * New posts are classified and given cleaned titles.
+5. **Batch Curation & Ingestion**:
+   * New posts are categorized and given cleaned titles in batches using **Gemini 3.5 Flash Lite**, with live progress streamed to the Sync Modal.
    * Vector embeddings are generated for the newly added batch.
    * `reels.json` and `reel_embeddings.npz` are updated on disk.
 
@@ -517,8 +535,8 @@ Checks if the Gemini API key is configured and returns the active model name.
 - [x] Notion-inspired Gallery and Table view
 - [x] Google Gemini 3.5 Flash Lite RAG conversational chatbot
 - [x] Vector embedding hybrid search engine (`gemini-embedding-001`)
-- [x] Automated Playwright sync with interactive web OTP / 2FA
-- [x] Auto-categorization across 11+ engineering domains
+- [x] Automated Playwright sync with macOS Messages Auto-OTP & interactive web 2FA
+- [x] Auto-categorization across 11+ engineering & career domains
 - [ ] Export knowledge base to Notion, Obsidian, and Markdown
 - [ ] Automated video transcript extraction via Whisper / Audio analysis
 - [ ] Multi-account synchronization support

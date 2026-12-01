@@ -60,10 +60,10 @@ CATEGORIES = [
         ]
     },
     {
-        "id": "python-data",
-        "name": "Python & Data Science",
+        "id": "python-ml",
+        "name": "Python & ML",
         "keywords": [
-            r"\b(python|pandas|numpy|datascience|data\s+science|jupyter|notebook|matplotlib|seaborn|scikit|scipy|data\s+analysis|eda|bioinformatics|pythonic|pip)\b"
+            r"\b(python|pandas|numpy|datascience|data\s+science|jupyter|notebook|matplotlib|seaborn|scikit|sklearn|scipy|opencv|computer\s+vision|tensorflow|keras|data\s+analysis|eda|bioinformatics|pythonic|pip)\b"
         ]
     },
     {
@@ -300,7 +300,7 @@ Return valid JSON strictly matching this schema:
 {{
   "title": "A punchy, informative title describing what the content is about (NO clickbait, NO 'comment for...', 40-70 chars)",
   "caption": "Detailed caption (2-3 informative paragraphs) explaining the technical concepts, tools, code patterns, and practical takeaways.",
-  "category": "One of: AI & Agents, System Design & Backend, Web & Frontend, Python & Data Science, DevOps & Cloud, Dev Tools & Resources, Career & Coding Prep",
+  "category": "One of: AI & Agents, System Design & Backend, Web & Frontend, Python & ML, DevOps & Cloud, Dev Tools & Resources, Career & Coding Prep",
   "hashtags": ["tag1", "tag2", "tag3", "tag4", "tag5"]
 }}
 
