@@ -1,9 +1,13 @@
+import os
 from contextlib import asynccontextmanager
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import ai_router, reels_router, sync_router
 from app.services import load_reels
+
+load_dotenv()
 
 
 @asynccontextmanager
@@ -23,10 +27,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Enable CORS for development
+# Enable CORS using CLIENT_ORIGIN (supports comma-separated origins)
+client_origins = [
+    origin.strip()
+    for origin in os.getenv("CLIENT_ORIGIN", "http://localhost:5173").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=client_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
