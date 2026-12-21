@@ -48,11 +48,11 @@ export const NotionTable: React.FC<NotionTableProps> = ({ reels, onOpen, onTagCl
         {/* Table Header */}
         <thead>
           <tr className="border-b border-[#2b2b2b] bg-[#161616] text-[#7a7a7a] font-normal uppercase text-[11px] tracking-wider">
-            <th className="py-2.5 px-4 font-medium w-[40%]">Post / Title</th>
-            <th className="py-2.5 px-3 font-medium w-[12%]">Category</th>
+            <th className="py-2.5 px-4 font-medium w-[36%]">Post / Title</th>
+            <th className="py-2.5 px-3 font-medium w-[13%]">Category</th>
             <th className="py-2.5 px-3 font-medium w-[12%]">Creator</th>
-            <th className="py-2.5 px-3 font-medium w-[10%]">Format</th>
-            <th className="py-2.5 px-3 font-medium w-[16%]">Tags</th>
+            <th className="py-2.5 px-3 font-medium w-[9%]">Format</th>
+            <th className="py-2.5 px-3 font-medium w-[20%] min-w-[180px]">Tags</th>
             <th className="py-2.5 px-3 font-medium w-[10%]">Date</th>
           </tr>
         </thead>
@@ -120,21 +120,32 @@ export const NotionTable: React.FC<NotionTableProps> = ({ reels, onOpen, onTagCl
                 </td>
 
                 {/* Tags */}
-                <td className="py-2.5 px-3">
-                  <div className="flex flex-wrap gap-1 max-w-[200px] overflow-hidden max-h-6">
+                <td className="py-2.5 px-3 align-middle">
+                  <div className="flex flex-wrap items-center gap-1">
                     {reel.hashtags && reel.hashtags.length > 0 ? (
-                      reel.hashtags.slice(0, 2).map((t, idx) => (
-                        <span
-                          key={idx}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onTagClick(t);
-                          }}
-                          className="text-[10px] text-[#7a7a7a] hover:text-[#d0d0d0] px-1 rounded bg-[#202020] hover:bg-[#2c2c2c] cursor-pointer"
-                        >
-                          #{t}
-                        </span>
-                      ))
+                      <>
+                        {reel.hashtags.slice(0, 3).map((t, idx) => (
+                          <span
+                            key={idx}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onTagClick(t);
+                            }}
+                            title={`#${t}`}
+                            className="inline-block max-w-[150px] truncate text-[10px] leading-tight text-[#8c8c8c] hover:text-[#e5e5e5] px-1.5 py-0.5 rounded bg-[#222222] hover:bg-[#2e2e2e] border border-[#2f2f2f] cursor-pointer transition-colors"
+                          >
+                            #{t}
+                          </span>
+                        ))}
+                        {reel.hashtags.length > 3 && (
+                          <span
+                            title={reel.hashtags.slice(3).map((t) => `#${t}`).join(', ')}
+                            className="text-[10px] text-[#666666] px-1 whitespace-nowrap"
+                          >
+                            +{reel.hashtags.length - 3}
+                          </span>
+                        )}
+                      </>
                     ) : (
                       <span className="text-[#606060]">—</span>
                     )}
